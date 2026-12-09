@@ -95,12 +95,10 @@ def error_and_quit(txt):
 
 def main():
 
-    with open('README.md', 'r') as file:
-        readme_content = file.read()
-
-
+#    with open('README.md', 'r') as file:
+#        readme_content = file.read()
 #    print(readme_content)
-#    sys.exit()
+    readme_content = ""
 
     commands_list = ["o[pen]", "pending", "standby", "closed", "y[esterday]", "today", "thisweek", "[last]week",
                      "<k>w[eeks]",
@@ -236,6 +234,11 @@ def main():
             renderer.printAndCopy(txt, title=title)
             todo(todos)
             args_to_skip += 2
+
+        elif (command == "all") or (command == "a"):
+            title, txt = reports.write_report_span(df)
+            renderer.printAndCopy(txt, title=title)
+            todo(todos)
 
         elif (command == "open") or (command == "o"):
             renderer.printAndCopy(reports.report_completion_tasks(df, None), "OPEN TASKS")

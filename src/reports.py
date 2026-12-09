@@ -157,7 +157,7 @@ def report_closed_tasks(df):
     return ret
 
 
-def write_report_span(df, startdate, enddate):
+def write_report_span(df, startdate=None, enddate=None):
     title, tree, updates = report_span(df, startdate, enddate)
     txt = reporttree.write_reporttree(tree, updates, BULLET, BULLET2)
     return title, txt
